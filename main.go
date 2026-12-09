@@ -7,5 +7,5 @@ import (
 
 func main() {
 	database.ConectaComBancoDeDados()
-	routes.handleRequest()
+	routes.HandleRequest()
 }

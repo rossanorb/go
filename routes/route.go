@@ -7,7 +7,7 @@ import (
 	"github.com/guilhermeonrails/api-go-gin/controllers"
 )
 
-func handleRequest() {
+func HandleRequest() {
 	r := gin.Default()
 	r.LoadHTMLGlob("templates/*")
 	r.Static("/assets", "./assets")
