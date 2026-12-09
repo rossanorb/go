@@ -11,7 +11,7 @@ check-container:
 	fi
 
 lint: check-container
-	docker exec $(CONTAINER) ./bin/golangci-lint run controllers/ database/ models/ routes/
+	docker exec $(CONTAINER) ./bin/golangci-lint run . ./controllers ./database ./models ./routes
 
 test: check-container
 	docker exec $(CONTAINER) go test main_test.go
