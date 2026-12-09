@@ -82,7 +82,8 @@ func TestBuscaAlunoPorIDHandler(t *testing.T) {
 	resposta := httptest.NewRecorder()
 	r.ServeHTTP(resposta, req)
 	var alunoMock models.Aluno
-	json.Unmarshal(resposta.Body.Bytes(), &alunoMock)
+	err := json.Unmarshal(resposta.Body.Bytes(), &alunoMock)
+	assert.NoError(t, err)
 	assert.Equal(t, "Nome do Aluno Teste", alunoMock.Nome, "Os nomes devem ser iguais")
 	assert.Equal(t, "12345678901", alunoMock.CPF)
 	assert.Equal(t, "123456789", alunoMock.RG)
@@ -108,13 +109,14 @@ func TestEditaUmAlunoHandler(t *testing.T) {
 	r := SetupDasRotasDeTeste()
 	r.PATCH("/alunos/:id", controllers.EditarAluno)
 	aluno := models.Aluno{Nome: "Nome do Aluno Teste", CPF: "47123456789", RG: "123456700"}
-	valorJson, _ := json.Marshal(aluno)
+	valorJSON, _ := json.Marshal(aluno)
 	pathParaEditar := "/alunos/" + strconv.Itoa(ID)
-	req, _ := http.NewRequest("PATCH", pathParaEditar, bytes.NewBuffer(valorJson))
+	req, _ := http.NewRequest("PATCH", pathParaEditar, bytes.NewBuffer(valorJSON))
 	resposta := httptest.NewRecorder()
 	r.ServeHTTP(resposta, req)
 	var alunoMockAtualizado models.Aluno
-	json.Unmarshal(resposta.Body.Bytes(), &alunoMockAtualizado)
+	err := json.Unmarshal(resposta.Body.Bytes(), &alunoMockAtualizado)
+	assert.NoError(t, err)
 	assert.Equal(t, "47123456789", alunoMockAtualizado.CPF)
 	assert.Equal(t, "123456700", alunoMockAtualizado.RG)
 	assert.Equal(t, "Nome do Aluno Teste", alunoMockAtualizado.Nome)
