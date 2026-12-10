@@ -1,0 +1,18 @@
+version: "2"
+
+linters:
+  enable:
+    - revive      # Estilo e convenções idiomáticas do Go
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+  # 2. Configurando regras específicas de cada linter
+  settings:
+    revive:
+      rules:
+        - name: var-naming    # Exige CamelCase padrão do Go
+
+
+
