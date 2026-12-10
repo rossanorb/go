@@ -22,6 +22,14 @@ jobs:
 
     - name: Start DB
       run: docker compose up -d postgres
+
+    - name: Wait for DB
+      run: |
+        for i in {1..30}; do
+          docker compose exec -T postgres pg_isready -U root -d go_db_test && exit 0
+          sleep 1
+        done
+        exit 1
       
     - name: Lint
       run: docker compose run --rm --no-deps app ./bin/golangci-lint run controllers/ database/ models/ routes/
@@ -30,7 +38,7 @@ jobs:
       env:
         DB_HOST: ${{ secrets.DB_HOST }}
         DB_PORT: ${{ secrets.DB_PORT }}
-        DB_NAME: ${{ secrets.DB_NAME }}
+        DB_NAME: ${{ secrets.DB_NAME_TEST }}
         DB_USER: ${{ secrets.DB_USER }}
         DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
       run: go test -v main_test.go
