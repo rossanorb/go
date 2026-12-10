@@ -6,6 +6,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strconv"
 	"testing"
 
@@ -17,6 +18,20 @@ import (
 )
 
 var ID int
+
+func LimpaBancoDeTeste() {
+	database.DB.Unscoped().Where("1 = 1").Delete(&models.Aluno{})
+}
+
+func TestMain(m *testing.M) {
+	database.ConectaComBancoDeDados()
+	LimpaBancoDeTeste()
+
+	codigoSaida := m.Run()
+
+	LimpaBancoDeTeste()
+	os.Exit(codigoSaida)
+}
 
 func SetupDasRotasDeTeste() *gin.Engine {
 	gin.SetMode(gin.ReleaseMode)
@@ -32,7 +47,7 @@ func CriaAlunoMock() {
 
 func DeletaAlunoMock() {
 	var aluno models.Aluno
-	database.DB.Delete(&aluno, ID)
+	database.DB.Unscoped().Delete(&aluno, ID)
 }
 
 func TestVerificaStatusCodeDaSaudacaoComParametro(t *testing.T) {
